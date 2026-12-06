@@ -20,7 +20,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Health check route
 app.get('/', (req, res) => {
-    res.send('Backend is running on port 5000!');
+    res.send('server is running on port 5000!');
 });
 
 // Prometheus metrics endpoint
