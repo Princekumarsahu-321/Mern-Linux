@@ -1,25 +1,25 @@
 terraform {
   required_providers {
-    docker = {
-      source  = "kreuzwerker/docker"
-      version = "~> 4.2.0"
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
     }
   }
 }
 
-provider "docker" {}
-
-resource "docker_image" "nginx" {
-  name         = "nginx:latest"
-  keep_locally = false
+provider "aws" {
+  region  = "ap-south-1"
+  profile = "prince-devops"
 }
 
-resource "docker_container" "nginx" {
-  image = docker_image.nginx.image_id
-  name  = "tutorial"
+# Create the EC2 Instance
+resource "aws_instance" "web_server" {
+  ami                    = data.aws_ami.amazon_linux.id
+  instance_type          = "t2.micro" # Free tier eligible
+  vpc_security_group_ids = [aws_security_group.ec2_sg.id]
+  # key_name             = "your-key-pair-name" # Uncomment and add your AWS Key Pair name to SSH
 
-  ports {
-    internal = 80
-    external = 8000
+  tags = {
+    Name = "Terraform-EC2-Demo"
   }
 }
